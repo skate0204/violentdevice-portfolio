@@ -1,0 +1,24 @@
+---
+import { siteConfig } from "../config/site";
+---
+
+<footer class="border-t border-[var(--line)] py-10">
+  <div class="container grid gap-8 md:grid-cols-[1.5fr_1fr]">
+    <div class="space-y-4">
+      <div class="eyebrow">Research Base</div>
+      <h2 class="text-2xl font-semibold tracking-[-0.03em]">{siteConfig.name}</h2>
+      <p class="max-w-2xl text-[var(--text-muted)]">
+        個人開発、制作ログ、実験的な試作を横断して記録するためのベースキャンプ。ブログだけでなく、進行中のものも積極的に見せる構成です。
+      </p>
+    </div>
+    <div class="grid gap-3">
+      {siteConfig.socialLinks.map((link) => (
+        <a href={link.href} class="link-arrow text-[var(--text-muted)] hover:text-[var(--text)]">
+          {link.label}
+        </a>
+      ))}
+      <a href="/rss.xml" class="link-arrow text-[var(--text-muted)] hover:text-[var(--text)]">RSS</a>
+      <a href="/sitemap-index.xml" class="link-arrow text-[var(--text-muted)] hover:text-[var(--text)]">Sitemap</a>
+    </div>
+  </div>
+</footer>

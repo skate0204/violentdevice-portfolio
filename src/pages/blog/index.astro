@@ -1,0 +1,34 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../components/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import PostCard from "../../components/PostCard.astro";
+import { siteConfig } from "../../config/site";
+import { collectTags, sortByDateDesc } from "../../lib/content";
+
+const posts = sortByDateDesc(await getCollection("blog", ({ data }) => !data.draft));
+const tags = collectTags(posts);
+---
+
+<BaseLayout
+  title={`Blog | ${siteConfig.name}`}
+  description="研究ノート、観察記録、制作途中の判断を残すためのブログ記事一覧です。"
+>
+  <PageHero
+    eyebrow="Logbook"
+    title="研究ノート・観察記録"
+    description="ここは、作ったものの裏側にある仮説、判断、観察結果を記録していく研究ノートです。読み物として整えるだけでなく、次の試作や検証につなげるための観察記録として積み上げています。"
+  />
+
+  <section class="container pb-6">
+    <div class="flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <span class="tag">#{tag}</span>
+      ))}
+    </div>
+  </section>
+
+  <section class="container grid gap-6 pb-20 lg:grid-cols-2 xl:grid-cols-3">
+    {posts.map((post) => <PostCard post={post} />)}
+  </section>
+</BaseLayout>

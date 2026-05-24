@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { siteConfig } from "../config/site";
+---
+
+<BaseLayout
+  title={`Contact | ${siteConfig.name}`}
+  description="GitHub、X、メールなどの連絡先一覧です。"
+>
+  <PageHero
+    eyebrow="Contact Lines"
+    title="連絡先"
+    description="制作物の感想、相談、コラボの話、ちょっとした雑談まで歓迎です。用途に合わせて、GitHub、X、メールから気軽にどうぞ。"
+  />
+
+  <section class="container pb-8">
+    <div class="panel rounded-[2rem] p-8">
+      <h2 class="text-2xl font-semibold tracking-[-0.03em]">声をかけてもらえるとうれしいこと</h2>
+      <p class="mt-4 text-[var(--text-muted)]">
+        制作物への感想、ツールやBotの相談、AI活用まわりの話、コラボの相談などを受け取れます。
+        硬すぎる窓口ではなく、Yamato が作っているものに興味を持ってくれた人とつながるための連絡先です。
+      </p>
+    </div>
+  </section>
+
+  <section class="container grid gap-6 pb-20 md:grid-cols-3">
+    {siteConfig.socialLinks.map((link) => (
+      <a href={link.href} class="panel rounded-[2rem] p-8 transition hover:-translate-y-1">
+        <div class="eyebrow">{link.label === "X" ? "@skate0204" : link.label}</div>
+        <h2 class="mt-5 text-2xl font-semibold tracking-[-0.03em]">{link.label}</h2>
+        <p class="mt-4 break-all text-[var(--text-muted)]">{link.href.replace("mailto:", "")}</p>
+        <p class="mt-3 text-sm text-[var(--text-muted)]">
+          {link.label === "GitHub" && "公開している制作物やコードの入口です。"}
+          {link.label === "X" && "近況、制作メモ、軽い発信は @skate0204 に流しています。"}
+          {link.label === "Email" && "相談、コラボ、感想を少しまとまった形で送りたいときはこちら。"}
+        </p>
+      </a>
+    ))}
+  </section>
+</BaseLayout>

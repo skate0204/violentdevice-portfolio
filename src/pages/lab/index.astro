@@ -1,0 +1,34 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../components/BaseLayout.astro";
+import LabCard from "../../components/LabCard.astro";
+import PageHero from "../../components/PageHero.astro";
+import { siteConfig } from "../../config/site";
+import { collectTags, sortByDateDesc } from "../../lib/content";
+
+const labItems = sortByDateDesc(await getCollection("lab"));
+const tags = collectTags(labItems);
+---
+
+<BaseLayout
+  title={`Lab | ${siteConfig.name}`}
+  description="実験中のアイデア、観察メモ、試作品を集めた一覧です。"
+>
+  <PageHero
+    eyebrow="Experiment Shelf"
+    title="実験中のアイデア・試作品"
+    description="ここは、仮説を試し、途中経過を記録していくための実験棚です。まだ完成していないものも、観察対象として面白ければ先に置き、リンク未公開の記録も含めて検証メモや試作品の断片ごと残しています。"
+  />
+
+  <section class="container pb-6">
+    <div class="flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <span class="tag">#{tag}</span>
+      ))}
+    </div>
+  </section>
+
+  <section class="container grid gap-6 pb-20 lg:grid-cols-3">
+    {labItems.map((item) => <LabCard item={item} />)}
+  </section>
+</BaseLayout>

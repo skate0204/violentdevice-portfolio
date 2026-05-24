@@ -1,0 +1,119 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../components/BaseLayout.astro";
+import LabCard from "../components/LabCard.astro";
+import PostCard from "../components/PostCard.astro";
+import WorkCard from "../components/WorkCard.astro";
+import { siteConfig } from "../config/site";
+import { collectTags, sortByDateDesc } from "../lib/content";
+
+const allPosts = sortByDateDesc(
+  await getCollection("blog", ({ data }) => !data.draft),
+).slice(0, 3);
+const featuredWorks = (await getCollection("works"))
+  .filter((work) => work.data.featured)
+  .slice(0, 3);
+const labItems = sortByDateDesc(await getCollection("lab")).slice(0, 3);
+const tags = collectTags([...allPosts, ...featuredWorks, ...labItems]).slice(0, 10);
+---
+
+<BaseLayout title={siteConfig.title} description={siteConfig.description}>
+  <section class="container grid gap-10 pt-12 pb-12 md:grid-cols-[1.35fr_0.85fr] md:gap-8 md:pt-20 md:pb-20">
+    <div class="space-y-7 md:space-y-8">
+      <div class="eyebrow">Independent Laboratory</div>
+      <div class="space-y-5 md:space-y-6">
+        <h1 class="text-[2.8rem] leading-[0.98] font-semibold tracking-[-0.07em] sm:text-5xl md:text-7xl">
+          観察して、試して、
+          <br />
+          記録して育てる個人研究所。
+        </h1>
+        <p class="max-w-3xl text-base leading-8 text-[var(--text-muted)] sm:text-lg md:text-xl md:leading-9">
+          {siteConfig.shortName} の個人ポートフォリオ兼制作ログとして、作ったもの、考えたこと、試したことを蓄積していくための拠点です。
+          完成品を並べるだけでなく、途中の仮説や観察記録まで含めて、いま何を掘っているかが見える研究所のような構成にしています。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a href="/works" class="rounded-full bg-[var(--accent)] px-5 py-3 font-semibold text-slate-950 transition hover:bg-[var(--accent-strong)] md:px-6">
+          代表作を見る
+        </a>
+        <a href="/blog" class="rounded-full border border-[var(--line-strong)] px-5 py-3 font-semibold text-[var(--text)] transition hover:bg-[color:var(--panel-strong)] md:px-6">
+          研究ノートを読む
+        </a>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        {tags.map((tag) => (
+          <span class="tag">#{tag}</span>
+        ))}
+      </div>
+    </div>
+
+    <aside class="panel rounded-[2rem] p-6 md:p-8">
+      <div class="space-y-5 md:space-y-6">
+        <div>
+          <div class="text-sm font-mono uppercase tracking-[0.16em] text-[var(--text-muted)]">Profile</div>
+          <h2 class="mt-3 text-3xl font-semibold tracking-[-0.05em]">{siteConfig.shortName}</h2>
+          <p class="mt-4 text-[var(--text-muted)] leading-8">
+            精神科相談員としての視点を持ちながら、AI活用、個人開発、ゲーム制作、Webツール制作、Bot開発に取り組んでいます。
+            小さな観察から試作を立ち上げ、記録を残しながら少しずつ形にしていく進め方が基本です。
+          </p>
+        </div>
+        <dl class="grid gap-4 sm:grid-cols-3 md:grid-cols-1">
+          <div class="rounded-2xl border border-[var(--line)] p-4">
+            <dt class="text-sm text-[var(--text-muted)]">できること</dt>
+            <dd class="mt-2 font-semibold">AI活用 / ツール制作 / ゲーム制作</dd>
+          </div>
+          <div class="rounded-2xl border border-[var(--line)] p-4">
+            <dt class="text-sm text-[var(--text-muted)]">制作スタンス</dt>
+            <dd class="mt-2 font-semibold">観察しながら試作して育てる</dd>
+          </div>
+          <div class="rounded-2xl border border-[var(--line)] p-4">
+            <dt class="text-sm text-[var(--text-muted)]">更新拠点</dt>
+            <dd class="mt-2 font-semibold">Works / Blog / Lab</dd>
+          </div>
+        </dl>
+      </div>
+    </aside>
+  </section>
+
+  <section class="container pb-16 md:pb-20">
+    <div class="mb-7 flex items-end justify-between gap-4 md:mb-8">
+      <div class="space-y-3 md:space-y-3.5">
+        <div class="eyebrow">Selected Works</div>
+        <h2 class="section-title">代表作3件</h2>
+        <p class="section-copy">研究所の棚から外へ出せる形になった成果物の中でも、いまの関心と技術の軸が見えるものを並べています。</p>
+      </div>
+      <a href="/works" class="link-arrow hidden text-[var(--accent)] md:inline-flex">一覧へ</a>
+    </div>
+    <div class="grid gap-6 lg:grid-cols-3">
+      {featuredWorks.map((work) => <WorkCard work={work} />)}
+    </div>
+  </section>
+
+  <section class="container pb-16 md:pb-20">
+    <div class="mb-7 flex items-end justify-between gap-4 md:mb-8">
+      <div class="space-y-3 md:space-y-3.5">
+        <div class="eyebrow">Recent Notes</div>
+        <h2 class="section-title">最近の研究ノート</h2>
+        <p class="section-copy">制作の判断、迷い、発見を、次の試作につなげるための観察記録として積み上げています。</p>
+      </div>
+      <a href="/blog" class="link-arrow hidden text-[var(--accent)] md:inline-flex">一覧へ</a>
+    </div>
+    <div class="grid gap-6 lg:grid-cols-3">
+      {allPosts.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+
+  <section class="container pb-20">
+    <div class="mb-7 flex items-end justify-between gap-4 md:mb-8">
+      <div class="space-y-3 md:space-y-3.5">
+        <div class="eyebrow">Experimental Shelf</div>
+        <h2 class="section-title">実験中のアイデア</h2>
+        <p class="section-copy">まだ完成していなくても、観察対象として面白いものは先に棚へ置く。外部リンクが未公開のものも、記録ごと残している実験区画です。</p>
+      </div>
+      <a href="/lab" class="link-arrow hidden text-[var(--accent)] md:inline-flex">一覧へ</a>
+    </div>
+    <div class="grid gap-6 lg:grid-cols-3">
+      {labItems.map((item) => <LabCard item={item} />)}
+    </div>
+  </section>
+</BaseLayout>

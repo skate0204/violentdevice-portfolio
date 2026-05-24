@@ -1,0 +1,102 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import SeoHead from "../components/SeoHead.astro";
+import { siteConfig } from "../config/site";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: "website" | "article";
+  publishedTime?: Date;
+  noindex?: boolean;
+}
+
+const { title, description, image, type, publishedTime, noindex } = Astro.props;
+const pageTitle = title ?? siteConfig.title;
+const pageDescription = description ?? siteConfig.description;
+const socialProfiles = siteConfig.socialLinks
+  .filter((link) => !link.href.startsWith("mailto:"))
+  .map((link) => link.href);
+
+const structuredData =
+  type === "article"
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: pageTitle,
+        description: pageDescription,
+        datePublished: publishedTime?.toISOString(),
+        author: {
+          "@type": "Person",
+          name: siteConfig.author,
+        },
+        publisher: {
+          "@type": "Person",
+          name: siteConfig.author,
+        },
+        mainEntityOfPage: Astro.url.toString(),
+      }
+    : {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: siteConfig.author,
+        url: siteConfig.siteUrl,
+        description: siteConfig.description,
+        sameAs: socialProfiles,
+      };
+---
+
+<!doctype html>
+<html lang="ja" class="dark">
+  <head>
+    <SeoHead
+      title={title}
+      description={description}
+      image={image}
+      type={type}
+      publishedTime={publishedTime}
+      noindex={noindex}
+    />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <div class="shell">
+      <a
+        href="#main-content"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-slate-950"
+      >
+        本文へスキップ
+      </a>
+      <Header />
+      <main id="main-content">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+
+    <script is:inline>
+      const root = document.documentElement;
+      const stored = localStorage.getItem("theme");
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const nextTheme = stored || (systemDark ? "dark" : "light");
+      root.classList.remove("light", "dark");
+      root.classList.add(nextTheme);
+
+      for (const button of document.querySelectorAll("[data-theme-toggle]")) {
+        button.setAttribute("aria-pressed", String(root.classList.contains("dark")));
+        button.textContent = root.classList.contains("dark") ? "Light" : "Dark";
+        button.addEventListener("click", () => {
+          const theme = root.classList.contains("dark") ? "light" : "dark";
+          root.classList.remove("light", "dark");
+          root.classList.add(theme);
+          localStorage.setItem("theme", theme);
+          button.setAttribute("aria-pressed", String(theme === "dark"));
+          button.textContent = theme === "dark" ? "Light" : "Dark";
+        });
+      }
+    </script>
+  </body>
+</html>

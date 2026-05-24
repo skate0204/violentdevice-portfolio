@@ -1,0 +1,34 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../components/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import WorkCard from "../../components/WorkCard.astro";
+import { siteConfig } from "../../config/site";
+import { collectTags, sortByDateDesc } from "../../lib/content";
+
+const works = sortByDateDesc(await getCollection("works"));
+const tags = collectTags(works);
+---
+
+<BaseLayout
+  title={`Works | ${siteConfig.name}`}
+  description="制作物一覧。研究所の棚に並ぶ成果物として、公開済みのプロダクトから記録として載せている試作までをカテゴリと技術スタック付きで整理しています。"
+>
+  <PageHero
+    eyebrow="Works Archive"
+    title="制作物一覧"
+    description="ここは、研究所の棚に並んだ成果物のアーカイブです。完成品だけでなく、試行錯誤の途中にあるものや外部リンクをまだ出していない記録も含めて、観察メモの延長としてカテゴリと技術スタック付きで整理しています。"
+  />
+
+  <section class="container pb-6">
+    <div class="flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <span class="tag">#{tag}</span>
+      ))}
+    </div>
+  </section>
+
+  <section class="container grid gap-6 pb-20 md:grid-cols-2 xl:grid-cols-3">
+    {works.map((work) => <WorkCard work={work} />)}
+  </section>
+</BaseLayout>

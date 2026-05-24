@@ -1,0 +1,66 @@
+---
+import { siteConfig } from "../config/site";
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--line)] bg-[color:var(--bg-soft)] backdrop-blur-xl">
+  <div class="container flex items-center justify-between gap-6 py-4">
+    <a href="/" class="flex items-center gap-3" aria-label={`${siteConfig.name} のトップページへ戻る`}>
+      <span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--line)] bg-[color:var(--panel-strong)] font-mono text-sm text-[var(--accent)]">BL</span>
+      <div>
+        <div class="text-sm font-semibold tracking-[0.16em] text-[var(--text-muted)] uppercase">
+          {siteConfig.shortName}
+        </div>
+        <div class="text-sm text-[var(--text)]">{siteConfig.tagline}</div>
+      </div>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="グローバルナビゲーション">
+      {siteConfig.nav.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            "rounded-full px-4 py-2 text-sm transition hover:bg-[color:var(--panel-strong)]",
+            currentPath === item.href || (item.href !== "/" && currentPath.startsWith(`${item.href}/`))
+              ? "bg-[color:var(--panel-strong)] text-[var(--text)]"
+              : "text-[var(--text-muted)]",
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <button
+        type="button"
+        data-theme-toggle
+        class="rounded-full border border-[var(--line)] px-4 py-2 text-sm text-[var(--text-muted)] transition hover:border-[var(--line-strong)] hover:text-[var(--text)]"
+        aria-label="テーマを切り替える"
+        aria-pressed="false"
+      >
+        Theme
+      </button>
+      <a href="/contact" class="hidden rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-[var(--accent-strong)] md:inline-flex">
+        Contact
+      </a>
+    </div>
+  </div>
+
+  <nav class="container flex gap-2 overflow-x-auto pb-4 md:hidden" aria-label="モバイルナビゲーション">
+    {siteConfig.nav.map((item) => (
+      <a
+        href={item.href}
+        class:list={[
+          "whitespace-nowrap rounded-full border px-3 py-1.5 text-sm",
+          currentPath === item.href || (item.href !== "/" && currentPath.startsWith(`${item.href}/`))
+            ? "border-[var(--line-strong)] bg-[color:var(--panel-strong)] text-[var(--text)]"
+            : "border-[var(--line)] text-[var(--text-muted)]",
+        ]}
+      >
+        {item.label}
+      </a>
+    ))}
+  </nav>
+</header>

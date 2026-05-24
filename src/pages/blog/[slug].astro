@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../components/BaseLayout.astro";
+import { siteConfig } from "../../config/site";
+import { formatDate, sortByDateDesc } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const posts = sortByDateDesc(await getCollection("blog", ({ data }) => !data.draft));
+const neighbors = posts.filter((entry) => entry.id !== post.id).slice(0, 2);
+---
+
+<BaseLayout
+  title={`${post.data.title} | Blog | ${siteConfig.name}`}
+  description={post.data.description}
+  image={post.data.heroImage}
+  type="article"
+  publishedTime={post.data.publishedAt}
+>
+  <article class="container grid gap-10 pt-14 pb-20 lg:grid-cols-[0.8fr_2fr]">
+    <aside class="space-y-6">
+      <div class="eyebrow">Article</div>
+      <h1 class="section-title">{post.data.title}</h1>
+      <p class="text-[var(--text-muted)]">{post.data.description}</p>
+      <div class="panel rounded-[2rem] p-6">
+        <div class="text-sm text-[var(--text-muted)]">公開日</div>
+        <div class="mt-2 font-semibold">{formatDate(post.data.publishedAt)}</div>
+        <div class="mt-5 flex flex-wrap gap-2">
+          {post.data.tags.map((tag) => (
+            <span class="tag">#{tag}</span>
+          ))}
+        </div>
+      </div>
+      <div class="panel rounded-[2rem] p-6">
+        <h2 class="text-lg font-semibold">続けて読む</h2>
+        <div class="mt-4 grid gap-3">
+          {neighbors.map((entry) => (
+            <a href={`/blog/${entry.id}/`} class="rounded-2xl border border-[var(--line)] p-4 transition hover:bg-[color:var(--panel-strong)]">
+              <div class="font-semibold">{entry.data.title}</div>
+              <div class="mt-1 text-sm text-[var(--text-muted)]">{entry.data.description}</div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose-lab max-w-none rounded-[2rem] border border-[var(--line)] bg-[color:var(--panel)] p-8 md:p-10">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
