@@ -27,12 +27,12 @@ import { siteConfig } from "../config/site";
   <section class="container grid gap-6 pb-20 md:grid-cols-3">
     {siteConfig.socialLinks.map((link) => (
       <a href={link.href} class="panel rounded-[2rem] p-8 transition hover:-translate-y-1">
-        <div class="eyebrow">{link.label === "X" ? "@skate0204" : link.label}</div>
+        <div class="eyebrow">{link.label === "X" ? "@violentdevice" : link.label}</div>
         <h2 class="mt-5 text-2xl font-semibold tracking-[-0.03em]">{link.label}</h2>
         <p class="mt-4 break-all text-[var(--text-muted)]">{link.href.replace("mailto:", "")}</p>
         <p class="mt-3 text-sm text-[var(--text-muted)]">
           {link.label === "GitHub" && "公開している制作物やコードの入口です。"}
-          {link.label === "X" && "近況、制作メモ、軽い発信は @skate0204 に流しています。"}
+          {link.label === "X" && "近況、制作メモ、軽い発信は @violentdevice に流しています。"}
           {link.label === "Email" && "相談、コラボ、感想を少しまとまった形で送りたいときはこちら。"}
         </p>
       </a>

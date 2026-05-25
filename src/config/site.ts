@@ -23,7 +23,7 @@ export const siteConfig = {
   socialLinks: [
     // TODO: アカウント変更時は OGP / 構造化データ / Contact 表示もこの値を参照する
     { label: "GitHub", href: "https://github.com/skate0204" },
-    { label: "X", href: "https://x.com/skate0204" },
+    { label: "X", href: "https://x.com/violentdevice" },
     { label: "Email", href: "mailto:skate0204@icloud.com" },
   ],
 } as const;
