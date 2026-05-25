@@ -7,7 +7,13 @@ const currentPath = Astro.url.pathname;
 <header class="sticky top-0 z-40 border-b border-[var(--line)] bg-[color:var(--bg-soft)] backdrop-blur-xl">
   <div class="container flex items-center justify-between gap-6 py-4">
     <a href="/" class="flex items-center gap-3" aria-label={`${siteConfig.name} のトップページへ戻る`}>
-      <span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--line)] bg-[color:var(--panel-strong)] font-mono text-sm text-[var(--accent)]">BL</span>
+      <img
+        src={siteConfig.logoImage}
+        alt={`${siteConfig.name} のロゴ`}
+        class="h-11 w-11 rounded-2xl border border-[var(--line)] bg-[color:var(--panel-strong)] object-cover"
+        loading="eager"
+        decoding="async"
+      />
       <div>
         <div class="text-sm font-semibold tracking-[0.16em] text-[var(--text-muted)] uppercase">
           {siteConfig.shortName}

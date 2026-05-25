@@ -12,6 +12,7 @@ export const siteConfig = {
   // TODO: 公開用の連絡先を変更する場合は mailto の値も合わせて更新する
   email: "skate0204@icloud.com",
   ogImage: "/images/og-default.svg",
+  logoImage: "/images/logo-bouryokusochi.png",
   nav: [
     { href: "/", label: "Home" },
     { href: "/works", label: "Works" },
