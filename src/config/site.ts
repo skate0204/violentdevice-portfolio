@@ -1,13 +1,13 @@
 export const siteConfig = {
-  name: "Yamato Taniguchi",
-  shortName: "Yamato",
+  name: "ぼうりょくそうち",
+  shortName: "ぼうりょくそうち",
   tagline: "制作物と試行錯誤が蓄積されていく場所",
-  title: "Yamato Taniguchi | つくる人の研究所",
+  title: "ぼうりょくそうち | つくる人の研究所",
   description:
-    "精神科相談員として働きながら、AI活用、個人開発、ゲーム制作、Webツール制作、Bot開発に取り組む Yamato Taniguchi の日本語ポートフォリオ兼制作ログです。",
+    "精神科相談員として働きながら、AI活用、個人開発、ゲーム制作、Webツール制作、Bot開発に取り組む ぼうりょくそうち の日本語ポートフォリオ兼制作ログです。",
   // TODO: 独自ドメイン確定後は Pages の仮URLではなく正式URLへ差し替える
   siteUrl: "https://violentdevice.pages.dev",
-  author: "Yamato Taniguchi",
+  author: "ぼうりょくそうち",
   locale: "ja_JP",
   // TODO: 公開用の連絡先を変更する場合は mailto の値も合わせて更新する
   email: "skate0204@icloud.com",
